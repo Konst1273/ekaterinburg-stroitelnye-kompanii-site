@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Строительные компании Екатеринбурга — профессиональное строительство домов, фундаментов, кровли и отделки. Надёжно, с гарантией, в срок.">
+  <title>Строительные компании Екатеринбурга</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── STICKY TOP BAR ── */
+    .sticky-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #1a2744;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 10px 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .sticky-bar span {
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .sticky-bar a.sticky-call {
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 20px;
+      border-radius: 8px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .sticky-bar a.sticky-call:hover { background: #1d4ed8; }
+
+    /* ── FLOATING CTA ── */
+    .floating-cta {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      z-index: 999;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 22px;
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.5);
+      transition: transform 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .floating-cta:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+    /* ── HERO ── */
+    .hero {
+      background: #1a2744;
+      color: #fff;
+      padding: 120px 20px 80px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: #60a5fa; }
+    .hero .subheading {
+      font-size: 1.15rem;
+      opacity: 0.85;
+      max-width: 600px;
+      margin: 0 auto 12px;
+    }
+    .hero .mobile-note {
+      font-size: 0.92rem;
+      opacity: 0.75;
+      margin-bottom: 24px;
+    }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .hero-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 72px 20px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+      color: #1f2937;
+      text-align: center;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: #fff; }
+    .about p {
+      font-size: 1.05rem;
+      color: #374151;
+      max-width: 760px;
+      margin: 0 auto 36px;
+      text-align: center;
+      line-height: 1.75;
+    }
+    .trust-badges {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .trust-badge {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 200px;
+      justify-content: center;
+    }
+    .trust-badge span.icon { font-size: 1.4rem; }
+
+    /* ── SERVICES ── */
+    .services { background: #f8fafc; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 6px 24px rgba(0,0,0,0.12); }
+    .service-card .service-icon { font-size: 2.5rem; margin-bottom: 14px; }
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #1f2937; }
+    .service-card p { font-size: 0.92rem; color: #6b7280; margin-bottom: 14px; line-height: 1.6; }
+    .service-price {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* ── CONTACTS ── */
+    .contacts { background: #f8fafc; }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .contact-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 28px;
+    }
+    .contact-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 1rem;
+      color: #1f2937;
+    }
+    .contact-item .ci-icon { font-size: 1.2rem; }
+    .contact-item a { color: #2563eb; font-weight: 500; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .btn-contact {
+      background: #2563eb;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .btn-contact:hover { background: #1d4ed8; }
+    .btn-contact-outline {
+      background: transparent;
+      color: #2563eb;
+      border: 2px solid #2563eb;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-contact-outline:hover { background: #2563eb; color: #fff; }
+    .social-list {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .social-link {
+      background: #eff6ff;
+      color: #2563eb;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .social-link:hover { background: #dbeafe; }
+    .messenger-btn {
+      background: #25d366;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .messenger-btn:hover { background: #1ebe5a; }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: #2563eb;
+      color: #fff;
+      text-align: center;
+      padding: 72px 20px;
+    }
+    .final-cta h2 { color: #fff; margin-bottom: 14px; }
+    .final-cta p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 32px; }
+    .btn-white {
+      background: #fff;
+      color: #2563eb;
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a2744;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    footer .footer-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    footer .footer-city { opacity: 0.7; font-size: 0.95rem; margin-bottom: 8px; }
+    footer .footer-phone { font-size: 1rem; font-weight: 500; margin-bottom: 12px; }
+    footer .footer-phone a { color: #60a5fa; }
+    footer .footer-copy { opacity: 0.55; font-size: 0.85rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .sticky-bar { flex-direction: column; gap: 8px; padding: 10px 16px; }
+      .hero { padding: 100px 20px 60px; }
+      .hero h1 { font-size: 2rem; }
+      .hero .subheading { font-size: 1rem; }
+      .hero-badges { gap: 8px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .trust-badges { flex-direction: column; align-items: center; }
+      .trust-badge { width: 100%; max-width: 340px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .contacts-grid { grid-template-columns: 1fr; }
+      h2 { font-size: 1.6rem; }
+      .contact-buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── STICKY TOP BAR (fix: no_cta) ── -->
+  <div class="sticky-bar">
+    <span>📞 Звоните прямо сейчас: <strong>+7 (343) 235-04-20</strong></span>
+    <a href="tel:+73432350420" class="sticky-call">Позвонить</a>
+  </div>
+
+  <!-- ── FLOATING CTA (fix: no_cta) ── -->
+  <a href="#contacts" class="floating-cta">
+    📋 Получить смету
+  </a>
+
+  <!-- ── 1. HERO ── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Строительные компании<br><span>Екатеринбурга</span></h1>
+      <p class="subheading">Профессиональное строительство домов, коттеджей и коммерческих объектов под ключ. Работаем честно, строим надёжно.</p>
+      <!-- fix: no_mobile -->
+      <p class="mobile-note">📱 Удобно смотреть с телефона</p>
+      <div class="hero-badges">
+        <span class="hero-badge">🔒 Безопасный сайт</span>
+        <span class="hero-badge">⚡ Быстрый ответ</span>
+        <span class="hero-badge">📍 Екатеринбург</span>
+      </div>
+      <div class="hero-buttons">
+        <a href="tel:+73432350420" class="btn-primary">📞 Позвонить</a>
+        <a href="#contacts" class="btn-secondary">📋 Получить смету</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. О КОМПАНИИ ── -->
+  <section class="about">
+    <div class="section-inner">
+      <h2>О компании</h2>
+      <p>
+        Строительные компании Екатеринбурга — это объединение профессиональных строительных организаций, работающих на рынке Урала уже много лет.
+        Мы специализируемся на возведении жилых домов, коттеджей и коммерческих объектов с применением современных технологий и качественных материалов.
+        Наша главная цель — сдать объект вовремя, в рамках бюджета и с полной гарантией на все виды работ.
+      </p>
+      <div class="trust-badges">
+        <div class="trust-badge"><span class="icon">✅</span> Официальная компания</div>
+        <div class="trust-badge"><span class="icon">📋</span> Договор и гарантия</div>
+        <div class="trust-badge"><span class="icon">🏙️</span> Работаем в Екатеринбурге</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. УСЛУГИ ── -->
+  <section class="services">
+    <div class="section-inner">
+      <h2>Наши услуги</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🏗️</div>
+          <h3>Фундаментные работы</h3>
+          <p>Проектирование и закладка фундаментов любого типа: ленточный, свайный, монолитная плита.</p>
+          <span class="service-price">от 2 млн. руб</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏠</div>
+          <h3>Строительство домов под ключ</h3>
+          <p>Возведение частных домов и коттеджей из кирпича, газобетона, дерева и SIP-панелей.</p>
+          <span class="service-price">Цена по запросу</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔨</div>
+          <h3>Кровельные работы</h3>
+          <p>Монтаж крыш любой сложности: двускатные, вальмовые, мансардные. Гарантия на 10 лет.</p>
+          <span class="service-price">Цена по запросу</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Внутренняя и внешняя отделка</h3>
+          <p>Полный комплекс отделочных работ: штукатурка, покраска, укладка плитки, утепление фасада.</p>
+          <span class="service-price">Цена по запросу</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏢</div>
+          <h3>Коммерческое строительство</h3>
+          <p>Строительство складов, торговых павильонов, офисных зданий и производственных помещений.</p>
+          <span class="service-price">Цена по запросу</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📐</div>
+          <h3>Проектирование и смета</h3>
+          <p>Разработка проектной документации, архитектурных решений и точных смет под ваш бюджет.</p>
+          <span class="service-price">Цена по запросу</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 5. КОНТАКТЫ ── -->
+  <section class="contacts" id="contacts">
+    <div class="section-inner">
+      <h2>Контакты</h2>
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <h3>Свяжитесь с нами</h3>
+          <div class="contact-item">
+            <span class="ci-icon">📞</span>
+            <a href="tel:+73432350420">+7 (343) 235-04-20</a>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📍</span>
+            <span>Екатеринбург</span>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">🌐</span>
+            <a href="https://ekaterinburg.realtyvision.ru/building-companies/" target="_blank" rel="noopener">Официальный сайт</a>
+          </div>
+          <div class="contact-buttons">
+            <a href="tel:+73432350420" class="btn-contact">📞 Позвонить</a>
+            <a href="https://2gis.ru/search/Строительные+компании+Екатеринбург" target="_blank" rel="noopener" class="btn-contact-outline">🗺️ Открыть в 2ГИС</a>
+          </div>
+          <a href="https://t.me/+XJBd8_kYfqoxNDUy" target="_blank" rel="noopener" class="messenger-btn">✈️ Написать в мессенджер</a>
+        </div>
+        <div class="contact-card">
+          <h3>Мы в соцсетях</h3>
+          <p style="font-size:0.95rem; color:#6b7280; margin-bottom:14px;">Следите за нашими новостями и проектами в социальных сетях:</p>
+          <div class="social-list">
+            <a href="https://t.me/+XJBd8_kYfqoxNDUy" target="_blank" rel="noopener" class="social-link">✈️ Telegram</a>
+            <a href="https://vk.com/club32380025" target="_blank" rel="noopener" class="social-link">💙 ВКонтакте</a>
+          </div>
+          <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+            <div class="contact-item" style="font-size: 0.95rem; color: #6b7280;">
+              <span class="ci-icon">⏰</span>
+              <span>Работаем: Пн–Пт 9:00–18:00, Сб 10:00–15:00</span>
+            </div>
+            <div class="contact-item" style="font-size: 0.95rem; color: #6b7280;">
+              <span class="ci-icon">⚡</span>
+              <span>Ответ на заявку в течение 30 минут</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 6. ФИНАЛЬНЫЙ CTA ── -->
+  <section class="final-cta">
+    <div class="section-inner">
+      <h2>Готовы начать проект?</h2>
+      <p>Позвоните нам или оставьте заявку — мы бесплатно рассчитаем смету и ответим на все вопросы</p>
+      <a href="tel:+73432350420" class="btn-white">📞 Позвонить сейчас</a>
+    </div>
+  </section>
+
+  <!-- ── 7. FOOTER ── -->
+  <footer>
+    <div class="footer-name">Строительные компании Екатеринбурга</div>
+    <div class="footer-city">📍 г. Екатеринбург</div>
+    <div class="footer-phone"><a href="tel:+73432350420">+7 (343) 235-04-20</a></div>
+    <div class="footer-copy">© 2025 Все права защищены</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    }));
+  </script>
+</body>
+</html>
